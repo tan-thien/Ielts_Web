@@ -292,10 +292,12 @@
     color: #EE6823;
 }
 
+/* CONTACT */
 .site-footer-contact {
     display: flex;
     align-items: center;
     gap: 8px;
+    
 }
 
 .site-footer-contact a {
@@ -362,9 +364,12 @@
         border-top: 1px solid #E8EEF8;
     }
 
-    .site-footer-contact {
+    /* .site-footer-contact {
         justify-self: end;
-    }
+    } */
+     .site-footer-bottom{
+        justify-self: center;
+     }
 }
 
 @media (max-width: 575.98px) {
