@@ -1963,12 +1963,12 @@ body {
 .home-page .footer-bottom strong {
     color: var(--home-blue);
 }
-
+/*----------------------------------------------------------------------------------------------------------------------*/
 @media (max-width: 991.98px) {
-    .home-page .hero-section {
+    /* .home-page .hero-section {
         margin-top: -80px;
         padding-top: 95px;
-    }
+    } */
 
     .home-page .section-padding {
         padding-top: 52px;
@@ -1986,10 +1986,10 @@ body {
 }
 
 @media (max-width: 575.98px) {
-    .home-page .hero-section {
+    /* .home-page .hero-section {
         margin-top: -72px;
         padding-top: 100px;
-    }
+    } */
 
     .home-page .hero-title {
         font-size: clamp(38px, 10vw, 48px);
