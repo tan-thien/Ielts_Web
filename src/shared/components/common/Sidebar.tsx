@@ -6,8 +6,8 @@ import {
     FaClipboardList,
     FaUsers,
     FaChalkboardTeacher,
-    FaMicrophone,
-    FaPenNib,
+    // FaMicrophone,
+    // FaPenNib,
     // FaHeadphones,
     FaSignOutAlt,
     FaCog
