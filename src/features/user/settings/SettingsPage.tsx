@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { FaGlobe, FaLanguage, FaMoon, FaSun } from "react-icons/fa";
+import { FaGlobe, FaLanguage, FaSun } from "react-icons/fa";
+// import { FaMoon } from "react-icons/fa";
 import { useLanguage } from "../../../i18n/useLanguage";
 import type { AppLanguage } from "../../../i18n/translations";
-import { useTheme } from "@shared/theme/useTheme";
+// import { useTheme } from "@shared/theme/useTheme";
 import "./SettingsPage.css";
 
 function SettingsPage({ isAdmin = false }: { isAdmin?: boolean }) {
