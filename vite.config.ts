@@ -2,6 +2,9 @@
 import { defineConfig, loadEnv } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
+import { fileURLToPath } from 'node:url'
+
+const sourceDirectory = fileURLToPath(new URL('./src', import.meta.url))
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -58,6 +61,13 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    resolve: {
+      alias: [
+        { find: '@shared', replacement: `${sourceDirectory}/shared` },
+        { find: '@features', replacement: `${sourceDirectory}/features` },
+        { find: '@', replacement: sourceDirectory },
+      ],
+    },
     plugins: [
       react(),
       babel({ presets: [reactCompilerPreset()] })

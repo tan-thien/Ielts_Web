@@ -1,0 +1,942 @@
+:root {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #183252;
+    background: #f5f8fd;
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --brand-blue: #174b8c;
+    --brand-blue-dark: #123768;
+    --brand-blue-soft: #eaf2fc;
+    --brand-orange: #f07835;
+    --brand-orange-dark: #d85f20;
+    --brand-orange-soft: #fff1e8;
+    --ink: #183252;
+    --muted: #718198;
+    --line: #e4ebf4;
+    --surface: #ffffff;
+    --surface-secondary: #f2f6fc;
+    --page: #f5f8fd;
+    --shadow-card: 0 14px 40px rgba(24, 59, 103, 0.08);
+    --input-bg: #ffffff;
+    --input-text: #183252;
+    --hover-bg: #f2f6fc;
+    --sidebar-bg: #174b8c;
+    --navbar-bg: rgba(255, 255, 255, 0.94);
+    --modal-bg: #ffffff;
+    --table-bg: #ffffff;
+    --focus-ring: rgba(240, 120, 53, 0.58);
+    --bs-primary: #174b8c;
+    --bs-primary-rgb: 23, 75, 140;
+    --bs-link-color: #174b8c;
+    --bs-link-hover-color: #f07835;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"] {
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+a {
+    color: var(--brand-blue);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--brand-orange-dark);
+}
+
+::selection {
+    background: #ffe1cc;
+    color: var(--brand-blue-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+}
+
+img {
+    max-width: 100%;
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 150px);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--brand-blue);
+    --bs-btn-border-color: var(--brand-blue);
+    --bs-btn-hover-bg: var(--brand-blue-dark);
+    --bs-btn-hover-border-color: var(--brand-blue-dark);
+    --bs-btn-active-bg: var(--brand-blue-dark);
+    --bs-btn-active-border-color: var(--brand-blue-dark);
+    --bs-btn-focus-shadow-rgb: 23, 75, 140;
+}
+
+.btn-warning {
+    --bs-btn-bg: var(--brand-orange);
+    --bs-btn-border-color: var(--brand-orange);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--brand-orange-dark);
+    --bs-btn-hover-border-color: var(--brand-orange-dark);
+    --bs-btn-hover-color: #fff;
+}
+
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+    border-color: #dce5f0;
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #8eafd8;
+    box-shadow: 0 0 0 0.22rem rgba(23, 75, 140, 0.12);
+}
+
+.card,
+.modal-content {
+    border-color: var(--line);
+    border-radius: 16px;
+    box-shadow: 0 8px 26px rgba(24, 59, 103, 0.055);
+}
+
+.table {
+    --bs-table-color: var(--ink);
+    --bs-table-border-color: var(--line);
+}
+
+.table thead th {
+    background: #f2f6fc;
+    color: #49617e;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+.main-navbar .header-start-btn,
+.site-footer-cta,
+.btn-home.btn-orange {
+    background: var(--brand-orange);
+}
+
+.main-navbar .header-start-btn:hover,
+.site-footer-cta:hover,
+.btn-home.btn-orange:hover {
+    background: var(--brand-orange-dark);
+}
+
+.main-navbar .header-brand,
+.main-navbar .header-brand:hover,
+.brand-icon,
+.site-footer-brand,
+.site-footer-brand:hover {
+    color: var(--brand-blue);
+}
+
+.brand-icon,
+.site-footer-brand-icon {
+    background: var(--brand-blue-soft);
+}
+
+.admin-layout {
+    background:
+        radial-gradient(ellipse at 84% 3%, rgba(240, 120, 53, 0.07), transparent 30%),
+        var(--page);
+}
+
+.admin-sidebar {
+    background: linear-gradient(180deg, #143e73 0%, #12335f 100%);
+    box-shadow: 10px 0 32px rgba(17, 48, 89, 0.1);
+}
+
+.admin-navbar {
+    border-bottom: 1px solid rgba(222, 231, 243, 0.85);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 8px 26px rgba(24, 59, 103, 0.055);
+    backdrop-filter: blur(14px);
+}
+
+.admin-page {
+    background: transparent;
+}
+
+.admin-page > .card,
+.admin-page .report-panel,
+.admin-page .report-metric-card,
+.admin-page .admin-panel {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+}
+
+.public-courses,
+.student-learning-dashboard {
+    color: var(--ink);
+}
+
+.public-courses-hero {
+    background:
+        radial-gradient(circle at 82% 15%, rgba(240, 120, 53, 0.16), transparent 28%),
+        linear-gradient(120deg, #eaf2fc, #f8faff 72%);
+}
+
+.public-courses-eyebrow,
+.course-detail-eyebrow,
+.reports-eyebrow {
+    color: var(--brand-orange-dark);
+}
+
+.public-course-card,
+.my-course-card,
+.study-calendar,
+.course-detail-card,
+.course-learning-sidebar,
+.course-learning-content {
+    border-color: var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+}
+
+.course-progress-track span {
+    background: linear-gradient(90deg, var(--brand-blue), var(--brand-orange));
+}
+
+.site-footer {
+    margin-top: 60px;
+    background: #fff;
+}
+
+.home-page .hero-section {
+    background:
+        radial-gradient(circle at 78% 18%, rgba(240, 120, 53, 0.24), transparent 28%),
+        linear-gradient(135deg, #123768 0%, #174b8c 55%, #1d5fa8 100%);
+}
+
+.home-page .hero-badge,
+.home-page .section-eyebrow {
+    color: var(--brand-orange-dark);
+}
+
+.home-page .hero-badge {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.home-page .feature-card,
+.home-page .course-card,
+.home-page .process-card,
+.home-page .faq-item,
+.home-page .testimonial-card {
+    border-color: var(--line);
+    box-shadow: 0 12px 32px rgba(24, 59, 103, 0.07);
+}
+
+.home-page .feature-card:hover,
+.home-page .course-card:hover {
+    box-shadow: 0 20px 42px rgba(24, 59, 103, 0.13);
+}
+
+.ai-page-hero,
+.ai-report-heading {
+    background:
+        radial-gradient(circle at 86% 12%, rgba(255, 153, 89, 0.4), transparent 32%),
+        linear-gradient(115deg, #102b52 0%, #174b8c 52%, #a94728 100%);
+}
+
+.ai-page-hero {
+    box-shadow: 0 18px 44px rgba(18, 55, 104, 0.18);
+}
+
+.ai-page-hero > span,
+.ai-report-heading span {
+    color: #ffd0ad;
+}
+
+.task-switch button.active {
+    border-color: var(--brand-orange);
+    background: var(--brand-orange);
+}
+
+.primary-ai-button,
+.record-button:not(.recording) {
+    background: var(--brand-blue);
+}
+
+.primary-ai-button:hover:not(:disabled),
+.record-button:not(.recording):hover {
+    background: var(--brand-orange-dark);
+}
+
+.writing-card,
+.writing-history,
+.ai-result {
+    border-color: var(--line);
+    box-shadow: var(--shadow-card);
+}
+
+.login-container {
+    min-height: 100vh;
+    height: auto;
+    background:
+        radial-gradient(circle at 95% 4%, rgba(240, 120, 53, 0.15), transparent 27%),
+        var(--page);
+}
+
+.login-left {
+    background-image:
+        linear-gradient(135deg, rgba(18, 55, 104, 0.83), rgba(23, 75, 140, 0.68)),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+}
+
+.overlay {
+    background: linear-gradient(145deg, rgba(18, 55, 104, 0.5), rgba(23, 75, 140, 0.78));
+}
+
+.login-right {
+    width: min(500px, 44vw);
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.login-card {
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+}
+
+.register-page {
+    --register-blue: var(--brand-blue);
+    --register-blue-dark: var(--brand-blue-dark);
+    --register-orange: var(--brand-orange);
+}
+
+.register-card {
+    box-shadow: 0 24px 70px rgba(24, 59, 103, 0.13);
+}
+
+.register-intro {
+    background:
+        radial-gradient(circle at 90% 15%, rgba(240, 120, 53, 0.35), transparent 30%),
+        linear-gradient(145deg, #174b8c 0%, #123768 100%);
+}
+
+.course-learning-page {
+    overflow-x: clip;
+    background: #f5f8fd;
+}
+
+.course-learning-sidebar,
+.course-learning-content {
+    min-width: 0;
+    border-radius: 18px;
+    box-shadow: var(--shadow-card);
+}
+
+.course-learning-sidebar button:hover,
+.course-learning-sidebar button.active {
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue);
+}
+
+.course-learning-progress-action button,
+.course-detail-enroll-button {
+    background: var(--brand-orange);
+}
+
+.course-learning-progress-action button:hover:not(:disabled),
+.course-detail-enroll-button:hover:not(:disabled) {
+    background: var(--brand-orange-dark);
+}
+
+.course-detail-hero,
+.course-detail-syllabus,
+.payment-result-card {
+    box-shadow: var(--shadow-card);
+}
+
+.course-detail-price,
+.course-detail-unit {
+    color: var(--brand-orange-dark);
+}
+
+.vocab-hero,
+.vocab-admin-heading,
+.profile-cover {
+    background:
+        radial-gradient(circle at 90% 15%, rgba(240, 120, 53, 0.18), transparent 28%),
+        linear-gradient(125deg, #eaf2fc, #fff9f4);
+}
+
+.vocab-page .vocab-hero,
+.profile-page .profile-cover,
+.ai-practice-page .ai-page-hero,
+.ai-result .ai-report-heading {
+    background:
+        radial-gradient(circle at 86% 12%, rgba(255, 153, 89, 0.4), transparent 32%),
+        linear-gradient(115deg, #102b52 0%, #174b8c 52%, #a94728 100%);
+}
+
+.vocab-card,
+.topic-card,
+.profile-card,
+.profile-info,
+.admin-panel {
+    border-color: var(--line);
+    box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 767.98px) {
+    body {
+        font-size: 14px;
+    }
+
+    .page-wrapper {
+        min-height: calc(100vh - 120px);
+    }
+
+    .site-footer {
+        margin-top: 36px;
+    }
+
+    .admin-page {
+        padding: 16px !important;
+    }
+
+    .login-container {
+        min-height: 100vh;
+    }
+
+    .login-right {
+        width: 100%;
+        padding: 24px 18px;
+    }
+
+    .login-card {
+        max-width: 460px;
+    }
+
+    .ai-practice-page {
+        padding: 28px 14px 56px;
+    }
+
+    .ai-page-hero {
+        padding: 28px 22px;
+        border-radius: 20px;
+    }
+
+    .course-learning-layout {
+        width: min(100% - 24px, 760px);
+        margin-top: 18px;
+        gap: 14px;
+    }
+
+    .course-learning-header {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.admin-layout {
+    background: var(--page);
+}
+
+.admin-sidebar {
+    background: var(--brand-blue);
+    box-shadow: 6px 0 24px rgba(18, 55, 104, 0.1);
+}
+
+.home-page .hero-section,
+.ai-page-hero,
+.ai-report-heading,
+.vocab-page .vocab-hero,
+.profile-page .profile-cover,
+.ai-practice-page .ai-page-hero,
+.ai-result .ai-report-heading,
+.study-hero {
+    background: var(--brand-blue);
+}
+
+.home-page .hero-section {
+    border-bottom: 4px solid var(--brand-orange);
+}
+
+.ai-page-hero,
+.study-hero {
+    border-top: 4px solid var(--brand-orange);
+    box-shadow: 0 12px 30px rgba(18, 55, 104, 0.1);
+}
+
+.ai-page-hero > span,
+.ai-report-heading span,
+.study-hero > span {
+    color: #ffe0ca;
+}
+
+.home-page .faq-item,
+.home-page .testimonial-card {
+    background: #fff;
+}
+
+.public-courses-hero {
+    background: #edf3fb;
+}
+
+.course-page .card-header {
+    background: var(--brand-blue) !important;
+}
+
+.course-page .table thead,
+.course-page .table thead th {
+    background: #edf3fb;
+    color: var(--brand-blue);
+}
+
+.login-left {
+    background-image:
+        linear-gradient(rgba(18, 55, 104, 0.72), rgba(18, 55, 104, 0.72)),
+        url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+}
+
+.overlay {
+    background: rgba(18, 55, 104, 0.58);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --brand-blue: #6795df;
+    --brand-blue-dark: #9abcf0;
+    --brand-blue-soft: #263b58;
+    --brand-orange: #ff955d;
+    --brand-orange-dark: #ffb184;
+    --brand-orange-soft: #432e24;
+    --ink: #e8eef7;
+    --muted: #aab8ca;
+    --line: #39495e;
+    --surface: #1a2738;
+    --surface-secondary: #222f42;
+    --page: #101a29;
+    --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.22);
+    --input-bg: #172436;
+    --input-text: #e8eef7;
+    --hover-bg: #26364b;
+    --sidebar-bg: #142b49;
+    --navbar-bg: rgba(26, 39, 56, 0.96);
+    --modal-bg: #1a2738;
+    --table-bg: #1a2738;
+    --focus-ring: rgba(255, 149, 93, 0.72);
+    --bs-body-bg: var(--page);
+    --bs-body-color: var(--ink);
+    --bs-secondary-color: var(--muted);
+    --bs-tertiary-bg: var(--surface-secondary);
+    --bs-border-color: var(--line);
+    --bs-primary: var(--brand-blue);
+    --bs-primary-rgb: 103, 149, 223;
+    --bs-link-color: #9abcf0;
+    --bs-link-hover-color: var(--brand-orange);
+}
+
+:root[data-theme="dark"] body {
+    background: var(--page);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.page-wrapper, .admin-layout, .admin-content, .admin-page, .settings-page, .vocab-page, .profile-page, .progress-page, .study-plan-page, .mistake-notebook-page, .practice-center-page, .speaking-conversation-page, .public-courses, .course-learning-page, .ai-practice-page) {
+    background-color: var(--page);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.admin-navbar, .main-navbar) {
+    border-color: var(--line);
+    background: var(--navbar-bg);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.site-footer, .settings-card, .vocab-card, .topic-card, .profile-card, .profile-info, .profile-form, .admin-panel, .report-panel, .report-metric-card, .public-course-card, .my-course-card, .study-calendar, .course-detail-card, .course-detail-syllabus, .course-learning-sidebar, .course-learning-content, .payment-result-card, .writing-card, .writing-history, .ai-result, .home-page .feature-card, .home-page .course-card, .home-page .process-card, .home-page .faq-item, .home-page .testimonial-card, .mistake-card, .practice-card, .study-plan-card) {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.site-footer, .site-footer a, .main-navbar a, .admin-navbar a, .settings-page h1, .settings-card h2, .settings-page label, .vocab-card h2, .topic-card h2, .external-result > h2, .profile-page h1, .profile-page h2, .admin-page h1, .admin-page h2, .admin-page h3, .course-detail-card h1, .course-detail-card h2, .course-learning-content h1, .course-learning-content h2, .writing-card h1, .writing-card h2, .writing-history h2, .mistake-notebook-page h1, .practice-center-page h1, .speaking-conversation-page h1) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.form-control, .form-select, input:not([type="checkbox"]):not([type="radio"]), select, textarea, .settings-theme-options button, .vocab-tabs button, .vocab-actions button, .back-topic, .vocab-note-dialog button.secondary) {
+    border-color: var(--line);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+:root[data-theme="dark"] :is(.form-control, .form-select, input, select, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+:root[data-theme="dark"] :is(.form-control:focus, .form-select:focus, input:focus, select:focus, textarea:focus) {
+    border-color: var(--brand-blue);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+    box-shadow: 0 0 0 0.22rem rgba(103, 149, 223, 0.2);
+}
+
+:root[data-theme="dark"] :is(.table, .table > :not(caption) > * > *) {
+    --bs-table-bg: var(--table-bg);
+    --bs-table-color: var(--ink);
+    --bs-table-border-color: var(--line);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.table thead th, .course-page .table thead th) {
+    background: var(--surface-secondary);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.dropdown-menu, .modal-content, .modal-header, .modal-footer, .list-group-item, .popover, .toast, .offcanvas) {
+    border-color: var(--line);
+    background-color: var(--modal-bg);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.dropdown-item, .modal-title, .modal-body, .list-group-item) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.dropdown-item:hover, .dropdown-item:focus, .list-group-item-action:hover) {
+    background-color: var(--hover-bg);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.bg-white, .bg-light, .text-bg-light) {
+    background-color: var(--surface) !important;
+    color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] :is(.text-dark, .text-body, .text-secondary) {
+    color: var(--ink) !important;
+}
+
+:root[data-theme="dark"] :is(.card-header, .card-footer, .admin-page .card-header, .course-page .card-header) {
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.admin-sidebar) {
+    background: var(--sidebar-bg);
+}
+
+:root[data-theme="dark"] :is(.admin-sidebar-backdrop) {
+    background: rgba(0, 0, 0, 0.62);
+}
+
+:root[data-theme="dark"] :is(.vocab-meta span, .example, .vocab-empty, .vocab-saved-note, .settings-theme-options button, .settings-language-select-wrap) {
+    border-color: var(--line);
+    background-color: var(--surface-secondary);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.vocab-error, .dictionary-warnings, .ai-error) {
+    border-color: #754348;
+    background-color: #3a252c;
+    color: #ffc2c2;
+}
+
+:root[data-theme="dark"] :is(.vocab-actions button.learned) {
+    border-color: #316447;
+    background: #1d382b;
+    color: #a8e0bb;
+}
+
+:root[data-theme="dark"] :is(.ant-modal-content, .ant-drawer-content, .ant-dropdown, .ant-select-dropdown, .ant-popover-inner, .ant-table, .ant-table-container, .ant-input, .ant-input-affix-wrapper, .ant-select-selector, .ant-picker, .ant-pagination-item) {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.ant-modal-title, .ant-form-item-label > label, .ant-table-cell, .ant-select-selection-item, .ant-input, .ant-picker input, .ant-pagination-item a) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.ant-table-thead > tr > th, .ant-table-tbody > tr > td, .ant-table-cell-row-hover) {
+    border-color: var(--line);
+    background: var(--surface-secondary);
+}
+
+:root[data-theme="dark"] :is(.page-wrapper, .admin-page) :is(.card, [class*="-card"], [class*="-panel"], [class*="-dialog"], .modal-content) {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.login-right, .login-card, .register-card, .course-detail-card, .course-detail-syllabus, .course-learning-sidebar, .course-learning-content, .profile-card, .profile-info, .settings-card, .vocab-card, .topic-card, .study-calendar, .payment-result-card) {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.settings-page-header p, .settings-card-heading p, .settings-language-help, .topic-card p, .profile-page p, .course-learning-content p, .course-detail-card p, .public-course-card p, .home-page .faq-item p, .home-page .testimonial-card p, .admin-page .text-muted, .admin-page small) {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] :is(.settings-card-heading h2, .topic-card h2, .vocab-card h2, .profile-card h2, .profile-info h2, .course-detail-card h2, .course-learning-content h2, .admin-page .card-title, .admin-page .modal-title) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.login-right, .login-card, .register-card) :is(h1, h2, h3, label, p, small) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.login-right, .login-card, .register-card) :is(input, select, textarea) {
+    border-color: var(--line);
+    background-color: var(--input-bg);
+    color: var(--input-text);
+}
+
+:root[data-theme="dark"] :is(.pagination, .page-link, .pagination button, .list-group-item) {
+    border-color: var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.pagination .active .page-link, .page-link.active) {
+    border-color: var(--brand-blue);
+    background-color: var(--brand-blue);
+    color: #fff;
+}
+
+:root[data-theme="dark"] :is(.admin-navbar button, .admin-navbar .navbar-action, .main-navbar button) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] :is(.progress-track, .course-progress-track, .learning-progress-track) {
+    background-color: var(--surface-secondary);
+}
+
+:root[data-theme="dark"] :is(.report-chart, .dashboard-chart, .report-chart-bars) {
+    background-color: var(--surface-secondary);
+}
+
+:root[data-theme="dark"] :is(.report-chart-month small, .report-legend, .report-panel-heading p) {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] :is(.utility-page-header h1, .learning-empty-state h2, .learning-progress-label strong) {
+    color: var(--brand-blue-dark);
+}
+
+:root[data-theme="dark"] :is(.utility-page-header p, .utility-page-eyebrow, .learning-progress-label, .learning-empty-state p, .weekly-progress-column small) {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] :is(.utility-page-icon, .learning-empty-icon) {
+    background: var(--brand-orange-soft);
+    color: var(--brand-orange);
+}
+
+:root[data-theme="dark"] :is(.learning-empty-state, .weekly-progress-bar) {
+    border-color: var(--line);
+    background-color: var(--surface-secondary);
+}
+
+:root[data-theme="dark"] .main-navbar :is(.header-brand, .header-brand:hover, .brand-name, .brand-icon, .header-nav .nav-link, .learning-tools-dropdown .learning-tools-toggle, .header-login-btn) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .main-navbar :is(.header-nav .nav-link:hover, .header-nav .nav-link.active, .learning-tools-dropdown .learning-tools-toggle:hover, .learning-tools-dropdown .learning-tools-toggle.show) {
+    color: var(--brand-blue-dark);
+}
+
+:root[data-theme="dark"] .main-navbar :is(.user-trigger.dropdown-toggle, .user-trigger.dropdown-toggle:hover, .user-trigger.dropdown-toggle:focus, .user-trigger.dropdown-toggle.show) {
+    border-color: var(--line);
+    background: var(--surface-secondary);
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .main-footer :is(.footer-brand, .footer-heading, .footer-description, .footer-links a, .footer-contact a, .footer-contact li > span:last-child, .footer-bottom p) {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .main-footer :is(.footer-brand-icon, .footer-contact-icon) {
+    background: var(--brand-blue-soft);
+    color: var(--brand-blue-dark);
+}
+
+:root[data-theme="dark"] .vocab-page .utility-page-header {
+    padding: 22px clamp(18px, 3vw, 28px);
+    border: 1px solid #3d526b;
+    border-radius: 20px;
+    background: linear-gradient(125deg, #1d3552 0%, #1a2a3e 62%, #2f2a35 100%);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-search {
+    border-color: var(--line);
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-search button {
+    background: #a94c22;
+    color: #fff;
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-search button:hover {
+    background: #c45d2b;
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-tabs button.active {
+    border-color: #729bd0;
+    background: #2e496d;
+    color: #f7faff;
+}
+
+:root[data-theme="dark"] .vocab-page .topic-card:hover {
+    border-color: #c5754c;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .vocab-page .bookmark-button {
+    color: #b6c4d6;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-result-intro,
+:root[data-theme="dark"] .vocab-page .vocab-word-heading p {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-pronunciation-group {
+    border-color: var(--line);
+    background: #1a283a;
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-pronunciation-group-heading strong,
+:root[data-theme="dark"] .vocab-page .dictionary-pos-group h3,
+:root[data-theme="dark"] .vocab-page .dictionary-definition .translation {
+    color: #b7d1f5;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-pronunciation-variant {
+    border-color: #40546d;
+    background: #202f43;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-ipa-label {
+    border-color: #40546d;
+    background: #26364b;
+    color: #c3d9fa;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-ipa-label.region-us {
+    border-color: #694832;
+    background: #3c2b23;
+    color: #ffc098;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-audio-button {
+    background: #315a8b;
+    color: #f7faff;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-audio-button:hover {
+    background: #3d6c9f;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-ipa-text {
+    color: var(--ink);
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-audio-unavailable {
+    color: #afbdd0;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-association-note,
+:root[data-theme="dark"] .vocab-page .dictionary-pronunciation-meta {
+    color: #afbdd0;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-audio-error {
+    color: #ffaaaa;
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-group-sources {
+    border-color: var(--line);
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] .vocab-page .dictionary-overview-source > a {
+    color: #b7d1f5;
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-actions button:first-child {
+    border-color: #405879;
+    background: #263b58;
+    color: #c2d7f6;
+}
+
+:root[data-theme="dark"] .vocab-page .vocab-actions button:first-child:hover {
+    border-color: #779bd0;
+    background: #304968;
+}
+
+:root[data-theme="dark"] .vocab-page .back-topic:hover {
+    border-color: var(--brand-orange);
+    color: var(--brand-orange-dark);
+}
