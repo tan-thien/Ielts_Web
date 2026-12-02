@@ -16,7 +16,9 @@ export const getVocabularySenses = (word: VocabularySenseSource): VocabularySens
             PartOfSpeech: word.PartOfSpeech,
             Meaning: word.Meaning,
             Translation: word.Translation,
+            VietnameseMeaning: word.Translation,
             Example: word.Example,
+            Examples: word.Example ? [word.Example] : [],
             ExampleTranslation: word.ExampleTranslation,
         }];
 
@@ -26,7 +28,12 @@ export const getVocabularySenses = (word: VocabularySenseSource): VocabularySens
             ...sense,
             PartOfSpeech: sense.PartOfSpeech || "",
             Meaning: sense.Meaning || "",
-            Translation: sense.Translation || "",
+            Translation: sense.Translation || sense.VietnameseMeaning || "",
+            VietnameseMeaning: sense.VietnameseMeaning || sense.Translation || "",
+            Examples: [...new Set((sense.Examples?.length ? sense.Examples : [sense.Example])
+                .filter((example): example is string => Boolean(example?.trim()))
+                .map((example) => example && isGeneratedExample(example, word.Word) ? "" : example)
+                .filter(Boolean))],
             Example: sense.Example && isGeneratedExample(sense.Example, word.Word) ? "" : sense.Example || "",
             ExampleTranslation: sense.ExampleTranslation || "",
         }));

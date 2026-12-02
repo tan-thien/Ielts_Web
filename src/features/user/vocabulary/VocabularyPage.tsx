@@ -45,7 +45,7 @@ const partOfSpeechTranslations: Record<string, string> = {
 
 function getPartOfSpeechLabel(partOfSpeech: string) {
     const translation = partOfSpeechTranslations[partOfSpeech.toLocaleLowerCase("en")];
-    return translation ? `${partOfSpeech} — ${translation}` : partOfSpeech || "Từ loại khác";
+    return translation ? `${partOfSpeech} — ${translation}` : partOfSpeech || "Chưa xác định từ loại";
 }
 
 function getDisplayedSenses(word: VocabularyCardWord, translatedSenses?: VocabularyTranslation["senses"]) {
@@ -60,7 +60,8 @@ function getDisplayedSenses(word: VocabularyCardWord, translatedSenses?: Vocabul
         const translated = translatedByKey.get(keyOf(sense));
         return {
             ...sense,
-            Translation: sense.Translation || translated?.Translation || "",
+            Translation: sense.Translation || sense.VietnameseMeaning || translated?.Translation || translated?.VietnameseMeaning || "",
+            VietnameseMeaning: sense.VietnameseMeaning || sense.Translation || translated?.VietnameseMeaning || translated?.Translation || "",
             ExampleTranslation: sense.ExampleTranslation || translated?.ExampleTranslation || "",
         };
     });
@@ -69,7 +70,12 @@ function getDisplayedSenses(word: VocabularyCardWord, translatedSenses?: Vocabul
         const key = keyOf(sense);
         if (!sense.Meaning.trim() || storedKeys.has(key)) continue;
         storedKeys.add(key);
-        merged.push(sense);
+        merged.push({
+            ...sense,
+            Translation: sense.Translation || sense.VietnameseMeaning || "",
+            VietnameseMeaning: sense.VietnameseMeaning || sense.Translation || "",
+            ExampleTranslation: sense.ExampleTranslation || "",
+        });
     }
 
     return merged;
@@ -84,6 +90,7 @@ function getDictionaryGroups(word: VocabularyCardWord): VocabularyPronunciationG
             .filter((group) => group && typeof group === "object")
             .map((group, index): VocabularyPronunciationGroup => ({
                 EntryIndex: Number.isInteger(group.EntryIndex) ? group.EntryIndex : index,
+                Scope: group.Scope === "word" ? "word" : "entry",
                 AssociationStatus: group.AssociationStatus === "entry" ? "entry" : "unavailable",
                 Pronunciations: (Array.isArray(group.Pronunciations) ? group.Pronunciations : [])
                     .filter((item) => item && typeof item === "object")
@@ -135,6 +142,7 @@ function getDictionaryGroups(word: VocabularyCardWord): VocabularyPronunciationG
     }
     return [{
         EntryIndex: 0,
+        Scope: "entry",
         AssociationStatus: "unavailable",
         Pronunciations: legacyPronunciations,
         Senses: "Senses" in word && Array.isArray(word.Senses) ? word.Senses : getVocabularySenses(word),
@@ -151,8 +159,10 @@ function mergeSenseTranslations(senses: VocabularySense[], translatedSenses?: Vo
         const translated = translatedByKey.get(keyOf(sense));
         return {
             ...sense,
-            Translation: sense.Translation || translated?.Translation || "",
+            Translation: sense.Translation || sense.VietnameseMeaning || translated?.Translation || translated?.VietnameseMeaning || "",
+            VietnameseMeaning: sense.VietnameseMeaning || sense.Translation || translated?.VietnameseMeaning || translated?.Translation || "",
             Example: sense.Example || translated?.Example || "",
+            Examples: sense.Examples?.length ? sense.Examples : translated?.Examples || (sense.Example ? [sense.Example] : []),
             ExampleTranslation: sense.ExampleTranslation || translated?.ExampleTranslation || "",
             Synonyms: [...new Set([...(sense.Synonyms || []), ...(translated?.Synonyms || [])])],
             Antonyms: [...new Set([...(sense.Antonyms || []), ...(translated?.Antonyms || [])])],
@@ -163,7 +173,7 @@ function mergeSenseTranslations(senses: VocabularySense[], translatedSenses?: Vo
 function groupSensesByPartOfSpeech(senses: VocabularySense[]) {
     return senses.reduce<Array<{ partOfSpeech: string; items: Array<{ sense: VocabularySense; number: number }> }>>(
         (groups, sense, index) => {
-            const partOfSpeech = sense.PartOfSpeech?.trim() || "Khác";
+            const partOfSpeech = sense.PartOfSpeech?.trim() || "Chưa xác định từ loại";
             let group = groups.find((item) => item.partOfSpeech.toLocaleLowerCase("en") === partOfSpeech.toLocaleLowerCase("en"));
             if (!group) {
                 group = { partOfSpeech, items: [] };
@@ -245,7 +255,9 @@ function WordCard({
                             return (
                                 <section className="dictionary-pronunciation-group" key={`entry-${group.EntryIndex}`}>
                                     <header className="dictionary-pronunciation-group-heading">
-                                        <strong>{group.Pronunciations.length ? `Nhóm phát âm ${groupIndex + 1}` : `Nhóm nghĩa ${groupIndex + 1} · chưa có phát âm`}</strong>
+                                        <strong>{group.Scope === "word"
+                                            ? "Phát âm cấp từ"
+                                            : group.Pronunciations.length ? `Nhóm phát âm ${groupIndex + 1}` : `Nhóm nghĩa ${groupIndex + 1} · chưa có phát âm`}</strong>
                                         {group.Pronunciations.length > 1 && <span>{group.Pronunciations.length} biến thể</span>}
                                     </header>
                                     {group.Pronunciations.length
@@ -299,10 +311,20 @@ function WordCard({
                                             })}
                                         </div>
                                         : <p className="dictionary-association-note">API không cung cấp IPA hoặc audio cho nhóm nghĩa này.</p>}
+                                    {group.Scope === "word" && <p className="dictionary-association-note">
+                                        {(["UK", "US"] as const).map((region) => {
+                                            const items = group.Pronunciations.filter((item) => item.Region === region);
+                                            const hasIPA = items.some((item) => Boolean(item.Text.trim()));
+                                            const hasAudio = items.some((item) =>
+                                                item.AudioStatus === "available" && Boolean(item.ResolvedAudio),
+                                            );
+                                            return <span key={region}>{region}: IPA {hasIPA ? "có" : "chưa có dữ liệu"} · audio {hasAudio ? "có" : "chưa có dữ liệu"}{region === "UK" ? " | " : ""}</span>;
+                                        })}
+                                    </p>}
                                     {group.AssociationStatus === "unavailable"
                                         ? <p className="dictionary-association-note">API không cung cấp đủ thông tin để liên kết chính xác các nghĩa với cách phát âm.</p>
                                         : group.Pronunciations.length > 1 && <p className="dictionary-association-note">API gắn các nghĩa với cùng một mục kết quả nhưng không chỉ rõ từng nghĩa thuộc biến thể IPA nào; các nghĩa được giữ nguyên trong nhóm này.</p>}
-                                    <div className="dictionary-senses">
+                                    {group.Senses.length > 0 && <div className="dictionary-senses">
                                         {sensesByPartOfSpeech.length > 0
                                             ? sensesByPartOfSpeech.map((partOfSpeechGroup) => (
                                                 <section className="dictionary-pos-group" key={`${group.EntryIndex}-${partOfSpeechGroup.partOfSpeech}`}>
@@ -312,22 +334,25 @@ function WordCard({
                                                             <span className="dictionary-definition-number">{number}</span>
                                                             <div>
                                                                 <p className="dictionary-definition-text">{sense.Meaning}</p>
-                                                                {sense.Translation && <p className="translation"><b>Dịch nghĩa:</b> {sense.Translation}</p>}
+                                                                <p className="translation"><b>Dịch nghĩa:</b> {sense.VietnameseMeaning || sense.Translation || "Chưa có bản dịch tiếng Việt."}</p>
                                                                 {(sense.Synonyms?.length || sense.Antonyms?.length) ? <div className="dictionary-related-words">
                                                                     {Boolean(sense.Synonyms?.length) && <p><b>Đồng nghĩa:</b> {sense.Synonyms?.join(", ")}</p>}
                                                                     {Boolean(sense.Antonyms?.length) && <p><b>Trái nghĩa:</b> {sense.Antonyms?.join(", ")}</p>}
                                                                 </div> : null}
-                                                                {sense.Example && <blockquote className="example">
-                                                                    <span>“{sense.Example}”</span>
-                                                                    {sense.ExampleTranslation && <small>{sense.ExampleTranslation}</small>}
-                                                                </blockquote>}
+                                                                {(sense.Examples?.length ? sense.Examples : sense.Example ? [sense.Example] : []).map((example, exampleIndex) => (
+                                                                    <blockquote className="example" key={`${group.EntryIndex}-${number}-example-${exampleIndex}`}>
+                                                                        <span>“{example}”</span>
+                                                                        {exampleIndex === 0 && sense.ExampleTranslation && <small>{sense.ExampleTranslation}</small>}
+                                                                    </blockquote>
+                                                                ))}
+                                                                {!sense.Examples?.length && !sense.Example && <p className="vocab-source-note">Nguồn từ điển chưa cung cấp ví dụ cho nghĩa này.</p>}
                                                             </div>
                                                         </article>
                                                     ))}
                                                 </section>
                                             ))
                                             : <p className="vocab-source-note">Từ điển chưa cung cấp định nghĩa cho mục này.</p>}
-                                    </div>
+                                    </div>}
                                     {(group.SourceURLs.length > 0 || group.Licenses.length > 0) && <footer className="dictionary-group-sources">
                                         <strong>Nguồn và giấy phép của nhóm</strong>
                                         {group.SourceURLs.map((url, index) => <a key={`${url}-${index}`} href={url} target="_blank" rel="noreferrer">{url}</a>)}
